@@ -1150,12 +1150,18 @@
     font-size: 11px; line-height: 1;
     background: #5b4fc4; box-shadow: 0 0 0 2px rgba(255,255,255,.8);
   }
-  /* Spezialtag (Klasse ausser Haus, Anlass): eigene ruhige Farbe, anklickbar wie eine Lektion */
-  .sp-head.sp-head-special { color: #1c6a3c; }
+  /* Anlass statt Lektion: milchig hell, ohne Fachfarbe, Icon ueber der Bezeichnung.
+     Anklickbar wie eine Lektion. Nur Eintraege mit gruen: true (Umweltmorgen) bleiben gruen. */
   .sp-cell.sp-special-day {
-    color: #eaf7ee; font-size: 14px; font-weight: 800;
+    gap: 2px; color: var(--ink); font-size: 14px; font-weight: 800;
+    background: rgba(255,255,255,.62);
+    box-shadow: inset 0 0 0 1px rgba(18,26,58,.12), 0 6px 14px -8px rgba(10,15,40,.35);
+  }
+  .sp-special-icon { font-size: 20px; line-height: 1; }
+  .sp-cell.sp-special-day.sp-special-gruen {
+    color: #eaf7ee;
     background: repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 8px, transparent 8px 16px), var(--special);
-    --c: var(--special);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -2px 0 rgba(0,0,0,.18), 0 8px 18px -8px var(--special), 0 2px 4px -2px rgba(10,15,40,.4);
   }
   /* Tausch-Modus: ausgewaehlte Zelle und moegliche Ziele (alle Zellen, auch fremde) */
   .sp-cell.sp-move-source { outline: 3px solid var(--gold-lo); outline-offset: 2px; cursor: default; }
@@ -1205,12 +1211,11 @@
     display: flex; flex-direction: column; gap: 6px;
     font: 700 15px/1.4 var(--font-ui); color: var(--bronze);
   }
-  /* Etiketten im Tageskopf: Spezialtag gruen, Termin gold, Geburtstag rosa */
-  .sp-head-special-badge, .sp-head-meeting-badge, .sp-head-birthday-badge {
+  /* Etiketten im Tageskopf: Termin gold, Geburtstag rosa (Anlaesse sieht man in den Lektionen) */
+  .sp-head-meeting-badge, .sp-head-birthday-badge {
     display: block; width: fit-content; max-width: 100%; margin: 6px auto 0;
     font: 800 11.5px/1.2 var(--font-ui); padding: 5px 9px; border-radius: 99px;
   }
-  .sp-head-special-badge { color: #174d2c; background: #c9ecd3; }
   .sp-head-meeting-badge { color: #5a4210; background: #f6e3a8; }
   .sp-head-birthday-badge { color: #7a1f4b; background: #fbd9e8; }
   /* Pause und Mittag: feine Trennlinie mit Zeit */
@@ -2925,10 +2930,10 @@
     // LP, 13.9.2026: Ausflug in den Botanischen Garten, Thema Bionik.
     // Analog zu Umweltmorgen als ganzer Morgen markiert (Perioden 1-4).
     '38-Dienstag': { label: 'Bionik', icon: '🦋', detail: '15.09.2026: Botanischer Garten, Thema Bionik', periods: [1, 2, 3, 4] },
-    '39-Dienstag': { label: 'Umweltmorgen', icon: '🌾', detail: '22.09.2026: Landwirtschaft, Thema Reben', periods: [1, 2, 3, 4] },
-    '47-Dienstag': { label: 'Umweltmorgen', icon: '🌾', detail: '17.11.2026: Landwirtschaft, Thema Wursten', periods: [1, 2, 3, 4] },
-    '9-Dienstag':  { label: 'Umweltmorgen', icon: '🌾', detail: '02.03.2027: Landwirtschaft, Thema Landmaschinen', periods: [1, 2, 3, 4] },
-    '22-Dienstag': { label: 'Umweltmorgen', icon: '🌾', detail: '01.06.2027: Landwirtschaft, Thema Biodiversität', periods: [1, 2, 3, 4] },
+    '39-Dienstag': { label: 'Umweltmorgen', icon: '🌾', gruen: true, detail: '22.09.2026: Landwirtschaft, Thema Reben', periods: [1, 2, 3, 4] },
+    '47-Dienstag': { label: 'Umweltmorgen', icon: '🌾', gruen: true, detail: '17.11.2026: Landwirtschaft, Thema Wursten', periods: [1, 2, 3, 4] },
+    '9-Dienstag':  { label: 'Umweltmorgen', icon: '🌾', gruen: true, detail: '02.03.2027: Landwirtschaft, Thema Landmaschinen', periods: [1, 2, 3, 4] },
+    '22-Dienstag': { label: 'Umweltmorgen', icon: '🌾', gruen: true, detail: '01.06.2027: Landwirtschaft, Thema Biodiversität', periods: [1, 2, 3, 4] },
     // LP, 16.8.2026: "letzte Lektion vor den Herbstferien abgemacht,
     // dass ich Fruehstueck mit den 6.Klaesslerinnen esse". Auf Montag
     // 21.09.2026 verschoben (LP, 13.9.2026); Mittwoch 23.09. zeigt
@@ -2964,15 +2969,33 @@
     '50-Mittwoch': { label: 'Begegnungsmorgen', icon: '🤝', detail: '09.12.2026: Begegnungsmorgen 2 «Zeit schenken», 08:10 bis 11:40 im Gemeindesaal, mit der 3b/4b', periods: [1, 2, 3, 4] },
     // Gleiches Schuldokument: Adventsanlass mit Eltern in der Kirche ab 08:10.
     // Ende nicht angegeben, ANNAHME: 1./2. Lektion (Sport faellt aus).
-    '51-Dienstag': { label: 'Advent Kirche', icon: '⛪', detail: '15.12.2026: Adventsanlass mit Eltern in der Kirche, ab 08:10, alle singen die Lieder, Liederblätter mitnehmen (Ende noch offen)', periods: [1, 2] }
+    '51-Dienstag': { label: 'Advent Kirche', icon: '⛪', detail: '15.12.2026: Adventsanlass mit Eltern in der Kirche, ab 08:10, alle singen die Lieder, Liederblätter mitnehmen (Ende noch offen)', periods: [1, 2] },
+    // LP, 9.12.2026: letzte Schulwoche vor Weihnachten, kein normaler
+    // Unterricht mehr. Mehrere Anlaesse an einem Tag stehen als Liste.
+    // Anlaesse erscheinen hell; nur Eintraege mit gruen: true (Umweltmorgen) gruen.
+    '51-Donnerstag': [
+      { label: 'Aufräumen und Abschluss', icon: '🧹', detail: '17.12.2026: Aufräumen und Abschluss (statt Mathe nach dem TTG)', periods: [4] },
+      { label: 'Filmnachmittag', icon: '🎬', detail: '17.12.2026: Filmnachmittag', periods: [5, 6] }
+    ],
+    '51-Freitag': [
+      { label: 'Theater in der Stadt', icon: '🎭', detail: '18.12.2026: Theater in der Stadt, ganzer Morgen', periods: [1, 2, 3, 4] },
+      { label: 'Grosses Werfen', icon: '⚽', detail: '18.12.2026: Grosses Werfen', periods: [5] },
+      { label: 'Siegerehrung', icon: '🏆', detail: '18.12.2026: Siegerehrung', periods: [6] }
+    ]
   };
-  function specialDayFor(day) {
-    return SP_SPECIAL_DAYS[spCurrentWeek + '-' + day] || null;
+  // Alle Anlaesse eines Tages als Liste (ein Eintrag oder mehrere).
+  function specialsForDay(day) {
+    const s = SP_SPECIAL_DAYS[spCurrentWeek + '-' + day];
+    return !s ? [] : (Array.isArray(s) ? s : [s]);
+  }
+  // Der Anlass, der genau diese Lektion ersetzt, sonst null.
+  function specialFor(day, period) {
+    return specialsForDay(day).find(s => s.periods.includes(period)) || null;
   }
 
   // Termine ausserhalb des normalen Lektionsrasters (Sitzungen usw.),
   // erscheinen nur als kleines Badge im Tageskopf (keine Lektionszelle wird
-  // eingefaerbt) UND werden -- anders als specialDayFor -- auch in
+  // eingefaerbt) UND werden -- anders als specialsForDay -- auch in
   // Ferienwochen angezeigt (z.B. eine Stufensitzung in den Herbstferien),
   // siehe renderStundenplan(). LP, 17.8.2026 (aus "Infos für
   // Claude.docx").
@@ -4278,15 +4301,6 @@
       dateSpan.className = 'sp-head-date';
       dateSpan.textContent = haFmtDate(dayDate);
       h.appendChild(dateSpan);
-      const special = specialDayFor(day);
-      if (special) {
-        h.classList.add('sp-head-special');
-        h.title = special.detail;
-        const badge = document.createElement('span');
-        badge.className = 'sp-head-special-badge';
-        badge.textContent = special.icon + ' ' + special.label;
-        h.appendChild(badge);
-      }
       const meeting = meetingFor(day);
       if (meeting) {
         const mbadge = document.createElement('span');
@@ -4352,11 +4366,14 @@
         // Spezialtag (Ausflug, Umweltmorgen, ...) haengt an der ECHTEN Zeit
         // (day/period), nicht am Origin: verschiebt LP die Lektion wegen
         // eines Ausflugs auf einen anderen Tag, darf der Ausflug nicht mitwandern.
-        const special = specialDayFor(day);
+        const special = specialFor(day, period);
         const externSubject = !subject ? externSubjectFor(oDay, oPeriod) : null;
-        if (special && special.periods.includes(period)) {
-          cell.className = 'sp-cell sp-special-day';
-          cell.textContent = special.icon + ' ' + special.label;
+        if (special) {
+          cell.className = 'sp-cell sp-special-day' + (special.gruen ? ' sp-special-gruen' : '');
+          const icon = document.createElement('span');
+          icon.className = 'sp-special-icon';
+          icon.textContent = special.icon;
+          cell.append(icon, special.label);
           cell.title = special.detail;
           cell.onclick = () => openSpEdit(day, period);
           if (weekNotes[originKey] && weekNotes[originKey].length) {
@@ -5141,17 +5158,20 @@
     const isSwapped = oDay !== day || oPeriod !== period;
     const subject = STUNDENPLAN[oDay][oPeriod - 1];
     const key = oDay + '-' + oPeriod;
-    const special = specialDayFor(day); // echte Zeit, siehe renderStundenplan
-    const isSpecial = special && special.periods.includes(period);
+    const special = specialFor(day, period); // echte Zeit, siehe renderStundenplan
+    const isSpecial = !!special;
     const header = document.getElementById('sp-edit-header');
-    header.style.backgroundColor = isSpecial ? 'var(--special)' : (SUBJECT_COLORS[subject] || 'var(--gold)');
-    header.style.color = isSpecial ? '#eaf7ee' : subjectText(subject);
+    // Anlass: gruen nur beim Umweltmorgen, sonst hell wie die Zelle
+    const specialBg = isSpecial && special.gruen ? 'var(--special)' : '#eef1f8';
+    const specialInk = isSpecial && special.gruen ? '#eaf7ee' : 'var(--ink)';
+    header.style.backgroundColor = isSpecial ? specialBg : (SUBJECT_COLORS[subject] || 'var(--gold)');
+    header.style.color = isSpecial ? specialInk : subjectText(subject);
     document.getElementById('sp-edit-title').textContent =
       (isSpecial
         ? day + ', ' + period + '. Lektion (' + special.icon + ' ' + special.label + ')'
         : day + ', ' + period + '. Lektion (' + subject + ')')
       + (isSwapped ? ' · getauscht' : '');
-    document.getElementById('sp-edit-title').style.color = isSpecial ? '#eaf7ee' : subjectText(subject);
+    document.getElementById('sp-edit-title').style.color = isSpecial ? specialInk : subjectText(subject);
     document.getElementById('sp-edit-week').textContent =
       'KW' + spCurrentWeek + ' · ' + SP_WEEK_DATES[spCurrentWeek] + ' · ' + SP_PERIOD_TIMES[period]
       + (isSwapped ? ' · eigentlich ' + oDay + ', ' + oPeriod + '. Lektion' : '');
